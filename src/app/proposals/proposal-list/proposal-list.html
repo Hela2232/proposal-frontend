@@ -1,0 +1,93 @@
+<div class="container">
+
+  <div class="page-header">
+
+    <h1>All Proposals</h1>
+
+    <p>
+      List of all submitted proposals
+    </p>
+
+  </div>
+
+  @if (proposals.length === 0) {
+
+    <div class="empty">
+
+      <h2>No proposals found</h2>
+
+      <p>
+        There are currently no proposals.
+      </p>
+
+    </div>
+
+  }
+
+  <div class="proposal-list">
+
+    @for (proposal of proposals; track proposal.id) {
+
+      <div class="proposal">
+
+        <div class="proposal-content">
+
+          <div class="proposal-header">
+
+            <h2>
+              {{ proposal.title }}
+            </h2>
+
+            <span
+              class="status"
+              [class.pending]="proposal.status === 'PENDING'"
+              [class.accepted]="proposal.status === 'ACCEPTED'"
+              [class.rejected]="proposal.status === 'REJECTED'"
+              [class.completed]="proposal.status === 'COMPLETED'">
+
+              {{ proposal.status }}
+
+            </span>
+
+          </div>
+
+          <p class="description">
+            {{ proposal.description }}
+          </p>
+
+          <div class="details">
+
+            <p>
+              <strong>Amount:</strong>
+              {{ proposal.amount }} DT
+            </p>
+
+            <p>
+              <strong>Student:</strong>
+              #{{ proposal.studentId }}
+            </p>
+
+            <p>
+              <strong>Client:</strong>
+              #{{ proposal.clientId }}
+            </p>
+
+          </div>
+
+        </div>
+
+        <button
+          class="delete"
+          (click)="deleteProposal(proposal.id!)">
+
+          Delete
+
+        </button>
+
+      </div>
+
+    }
+
+  </div>
+
+</div>
