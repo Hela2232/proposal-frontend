@@ -1,0 +1,108 @@
+<div class="dashboard">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+
+    <h2>🚀 StudentJobs</h2>
+
+    <nav>
+      <a (click)="activeSection = 'dashboard'">
+        🏠 Dashboard
+      </a>
+
+      <a (click)="activeSection = 'users'">
+        👥 User Management
+      </a>
+
+      <a (click)="activeSection = 'jobs'">
+        💼 Job Management
+      </a>
+
+      <a (click)="activeSection = 'proposes'">
+        📋 Propose Management
+      </a>
+    </nav>
+
+    <button (click)="logout()">🚪 Logout</button>
+
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+
+    <header>
+      <div>
+        <h1>Client Dashboard</h1>
+        <p>Welcome back, {{ user.name }} 👋</p>
+      </div>
+
+      <div class="profile">👤 Client</div>
+    </header>
+
+    <!-- DASHBOARD -->
+    @if (activeSection === 'dashboard') {
+
+      <section class="welcome-card">
+        <h2>Welcome to StudentJobs!</h2>
+        <p>Manage your projects and connect with talented students.</p>
+
+        <button (click)="activeSection = 'jobs'">
+          + Manage Jobs
+        </button>
+      </section>
+
+      <section class="cards">
+
+        <div class="card" (click)="activeSection = 'users'">
+          <span>👥</span>
+          <h3>User Management</h3>
+          <p>Manage platform users</p>
+        </div>
+
+        <div class="card" (click)="activeSection = 'jobs'">
+          <span>💼</span>
+          <h3>Job Management</h3>
+          <p>Manage your jobs</p>
+        </div>
+
+        <div class="card" (click)="activeSection = 'proposes'">
+          <span>📋</span>
+          <h3>Propose Management</h3>
+          <p>Manage student proposals</p>
+        </div>
+
+      </section>
+    }
+
+    <!-- USER MANAGEMENT -->
+    @if (activeSection === 'users') {
+
+      <section>
+        <app-user-management></app-user-management>
+      </section>
+
+    }
+
+    <!-- JOB MANAGEMENT -->
+    @if (activeSection === 'jobs') {
+
+      <section class="welcome-card">
+        <h2>💼 Job Management</h2>
+        <p>Create and manage your job offers.</p>
+      </section>
+
+    }
+
+    <!-- PROPOSE MANAGEMENT -->
+    @if (activeSection === 'proposes') {
+
+      <section class="welcome-card">
+        <h2>📋 Propose Management</h2>
+        <p>Manage proposals submitted by students.</p>
+      </section>
+
+    }
+
+  </main>
+
+</div>
