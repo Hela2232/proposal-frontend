@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, PLATFORM_ID, inject } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { Router } from '@angular/router';
 
 @Component({
@@ -10,6 +11,8 @@ import { Router } from '@angular/router';
 })
 export class AdminDashboard {
 
+  private platformId = inject(PLATFORM_ID);
+
   constructor(private router: Router) {}
 
   goToUsers() {
@@ -17,8 +20,10 @@ export class AdminDashboard {
   }
 
   logout() {
-    localStorage.removeItem('token');
-    localStorage.removeItem('user');
+    if (isPlatformBrowser(this.platformId)) {
+      localStorage.removeItem('token');
+      localStorage.removeItem('user');
+    }
     this.router.navigate(['/login']);
   }
 

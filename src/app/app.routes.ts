@@ -11,6 +11,9 @@ import { JobForm } from './client/job-form/job-form';
 import { BrowseJobs } from './student/browse-jobs/browse-jobs';
 import { JobDetails } from './student/job-details/job-details';
 
+// Page de Zouhour
+import { DiscoverGigs } from './student/discover-gigs/discover-gigs';
+
 // Pages de Malek
 import { RegisterClient } from './pages/register-client/register-client';
 import { RegisterStudent } from './pages/register-student/register-student';
@@ -101,6 +104,17 @@ export const routes: Routes = [
   {
     path: 'student/jobs/:id',
     component: JobDetails
+  },
+
+  // Job Discovery - Zouhour
+  {
+    path: 'discover',
+    component: DiscoverGigs
+  },
+
+  {
+    path: '**',
+    redirectTo: 'login'
   }
 
 ];

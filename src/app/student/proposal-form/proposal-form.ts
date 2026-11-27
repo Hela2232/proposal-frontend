@@ -83,9 +83,8 @@ export class ProposalForm implements OnInit {
       amount: Number(this.amount),
       studentId: Number(this.studentId),
       clientId: Number(this.clientId),
-       jobId: Number(this.jobId),
       status: 'PENDING',
-      ...(this.jobId ? { jobId: this.jobId } : {})
+      ...(this.jobId ? { jobId: Number(this.jobId) } : {})
     };
 
     console.log('Proposal envoyée:', proposal);

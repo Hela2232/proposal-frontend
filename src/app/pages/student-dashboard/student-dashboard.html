@@ -1,1 +1,33 @@
-<p>student-dashboard works!</p>
+<div class="student-dashboard">
+  <header class="dashboard-header">
+    <div>
+      <span class="badge">STUDENT SPACE</span>
+      <h1>Student Dashboard</h1>
+      <p>Welcome back{{ user.name ? ', ' + user.name : '' }}!</p>
+    </div>
+
+    <button type="button" class="logout-btn" (click)="logout()">
+      Logout
+    </button>
+  </header>
+
+  <section class="cards">
+    <a routerLink="/discover" class="card">
+      <span class="icon">✨</span>
+      <h3>Explore Campus Gigs</h3>
+      <p>Search descriptions, filter by skill tags, and view urgent gigs &amp; bids.</p>
+    </a>
+
+    <a routerLink="/student/jobs" class="card">
+      <span class="icon">🔍</span>
+      <h3>Browse Jobs</h3>
+      <p>Browse all open jobs published by clients and inspect details.</p>
+    </a>
+
+    <a routerLink="/student/proposal" class="card">
+      <span class="icon">📝</span>
+      <h3>Submit Proposal</h3>
+      <p>Write and submit a proposal for an open job.</p>
+    </a>
+  </section>
+</div>

@@ -1,11 +1,12 @@
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
 import { UserService } from '../../services/user.service';
 
 @Component({
   selector: 'app-register-student',
   standalone: true,
-  imports: [FormsModule],
+  imports: [FormsModule, RouterLink],
   templateUrl: './register-student.html',
   styleUrl: './register-student.css',
 })
@@ -22,9 +23,6 @@ export class RegisterStudent {
   constructor(private userService: UserService) {}
 
   registerStudent() {
-
-    // TEST BUTTON
-    alert('Button works!');
 
     // CHECK EMPTY FIELDS
     if (!this.name || !this.email || !this.password || !this.confirmPassword) {

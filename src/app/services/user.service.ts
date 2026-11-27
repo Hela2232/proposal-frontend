@@ -1,4 +1,5 @@
-import { Injectable } from '@angular/core';
+import { Injectable, PLATFORM_ID, inject } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 
 @Injectable({
@@ -8,18 +9,23 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 export class UserService {
 
   private apiUrl = 'http://localhost:5000/api/users';
+  private platformId = inject(PLATFORM_ID);
 
   constructor(private http: HttpClient) {}
 
   // TOKEN
   private getHeaders() {
-    const token = localStorage.getItem('token');
+    const token = isPlatformBrowser(this.platformId)
+      ? localStorage.getItem('token')
+      : null;
 
-    return {
-      headers: new HttpHeaders({
-        Authorization: `Bearer ${token}`
-      })
-    };
+    return token
+      ? {
+          headers: new HttpHeaders({
+            Authorization: `Bearer ${token}`
+          })
+        }
+      : {};
   }
 
   // AFFICHER USERS

@@ -1,25 +1,40 @@
-import { Component } from '@angular/core';
-import { Router } from '@angular/router';
+import { Component, PLATFORM_ID, inject } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
+import { Router, RouterLink } from '@angular/router';
 import { UserManagement } from '../../user-management/user-management';
 
 @Component({
   selector: 'app-client-dashboard',
   standalone: true,
-  imports: [UserManagement],
+  imports: [UserManagement, RouterLink],
   templateUrl: './client-dashboard.html',
   styleUrl: './client-dashboard.css'
 })
 export class ClientDashboard {
 
-  user = JSON.parse(localStorage.getItem('user') || '{}');
+  private platformId = inject(PLATFORM_ID);
+  user = this.loadUser();
 
   activeSection = 'dashboard';
 
   constructor(private router: Router) {}
 
+  private loadUser(): { name?: string; email?: string; role?: string } {
+    if (!isPlatformBrowser(this.platformId)) {
+      return {};
+    }
+    try {
+      return JSON.parse(localStorage.getItem('user') || '{}');
+    } catch {
+      return {};
+    }
+  }
+
   logout() {
-    localStorage.removeItem('token');
-    localStorage.removeItem('user');
+    if (isPlatformBrowser(this.platformId)) {
+      localStorage.removeItem('token');
+      localStorage.removeItem('user');
+    }
     this.router.navigate(['/login']);
   }
 
