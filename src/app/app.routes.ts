@@ -1,75 +1,106 @@
-
+// If you see a module not found error for '@angular/router', ensure you have installed '@angular/router' and its types.
 import { Routes } from '@angular/router';
+
+// Pages de Hela
+import { DashboardComponent } from './dashboard/dashboard';
+import { ProposalForm } from './student/proposal-form/proposal-form';
+import { ProposalsComponent } from './client/proposals/proposals';
+import { ProposalListComponent } from './proposals/proposal-list/proposal-list';
+import { Jobs } from './client/jobs/jobs';
+import { JobForm } from './client/job-form/job-form';
+import { BrowseJobs } from './student/browse-jobs/browse-jobs';
+import { JobDetails } from './student/job-details/job-details';
+
+// Pages de Malek
+import { RegisterClient } from './pages/register-client/register-client';
+import { RegisterStudent } from './pages/register-student/register-student';
+import { Login } from './pages/login/login';
+import { ClientDashboard } from './pages/client-dashboard/client-dashboard';
+import { AdminDashboard } from './pages/admin-dashboard/admin-dashboard';
+import { StudentDashboard } from './pages/student-dashboard/student-dashboard';
+import { UserManagement } from './user-management/user-management';
 
 export const routes: Routes = [
 
+  // Page d'accueil
   {
     path: '',
-    redirectTo: 'dashboard',
+    redirectTo: 'login',
     pathMatch: 'full'
   },
 
+  // Authentification - Malek
+  {
+    path: 'login',
+    component: Login
+  },
+  {
+    path: 'register-client',
+    component: RegisterClient
+  },
+  {
+    path: 'register-student',
+    component: RegisterStudent
+  },
+
+  // Dashboards - Malek
+  {
+    path: 'client-dashboard',
+    component: ClientDashboard
+  },
+  {
+    path: 'admin-dashboard',
+    component: AdminDashboard
+  },
+  {
+    path: 'student-dashboard',
+    component: StudentDashboard
+  },
+  {
+    path: 'user-management',
+    component: UserManagement
+  },
+
+  // Dashboard - Hela
   {
     path: 'dashboard',
-    loadComponent: () =>
-      import('./dashboard/dashboard')
-        .then(m => m.DashboardComponent)
+    component: DashboardComponent
   },
 
+  // Proposals - Hela
   {
     path: 'student/proposal',
-    loadComponent: () =>
-      import('./student/proposal-form/proposal-form')
-        .then(m => m.ProposalForm)
+    component: ProposalForm
   },
-
   {
     path: 'client/proposals',
-    loadComponent: () =>
-      import('./client/proposals/proposals')
-        .then(m => m.ProposalsComponent)
+    component: ProposalsComponent
   },
-
   {
     path: 'proposals',
-    loadComponent: () =>
-      import('./proposals/proposal-list/proposal-list')
-        .then(m => m.ProposalListComponent)
+    component: ProposalListComponent
   },
 
+  // Jobs - Hela
   {
     path: 'client/jobs',
-    loadComponent: () =>
-      import('./client/jobs/jobs')
-        .then(m => m.Jobs)
+    component: Jobs
   },
-
   {
     path: 'client/jobs/new',
-    loadComponent: () =>
-      import('./client/job-form/job-form')
-        .then(m => m.JobForm)
+    component: JobForm
   },
-
   {
     path: 'client/jobs/edit/:id',
-    loadComponent: () =>
-      import('./client/job-form/job-form')
-        .then(m => m.JobForm)
+    component: JobForm
   },
-
   {
     path: 'student/jobs',
-    loadComponent: () =>
-      import('./student/browse-jobs/browse-jobs')
-        .then(m => m.BrowseJobs)
+    component: BrowseJobs
   },
-
   {
     path: 'student/jobs/:id',
-    loadComponent: () =>
-      import('./student/job-details/job-details')
-        .then(m => m.JobDetails)
+    component: JobDetails
   }
 
 ];
