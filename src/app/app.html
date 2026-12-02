@@ -1,22 +1,13 @@
 <nav class="navbar">
-  <a routerLink="/dashboard" class="brand">
-    <span class="brand-icon">P</span>
-    <span>
-      Proposal<span class="brand-highlight">System</span>
-    </span>
-  </a>
-
-  <div class="links">
-    <a routerLink="/dashboard">Dashboard</a>
-    <a routerLink="/discover">Explore Gigs</a>
-    <a routerLink="/student/jobs">Browse Jobs</a>
-    <a routerLink="/student/proposal">Submit Proposal</a>
-    <a routerLink="/client/jobs">My Jobs</a>
-    <a routerLink="/client/proposals">Proposals</a>
-    <a routerLink="/login">Login</a>
-
-    <a routerLink="/client/jobs/new" class="publish-link">
-      + Publish Job
+  <div class="logo">🌸 Student Job Marketplace 🌸</div>
+  <div class="liens">
+    <!-- Le bouton Voir les offres -->
+    <a routerLink="/jobs" routerLinkActive="actif" class="btn-outline-nav">
+      🔍 Voir les offres
+    </a>
+    <!-- Le bouton Publier un job -->
+    <a routerLink="/jobs/new" routerLinkActive="actif" class="btn-primary-nav">
+      ✨ Publier un job
     </a>
   </div>
 </nav>
